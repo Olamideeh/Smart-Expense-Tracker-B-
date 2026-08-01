@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:17
+
+    container_name: smart-expense-db
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: smart_expense_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+
+    container_name: smart-expense-adminer
+
+    restart: always
+
+    ports:
+      - "8082:8080"
+
+volumes:
+  postgres_data:
