@@ -1,5 +1,5 @@
 package com.olamide.smartexpensetracker.controller;
-
+import org.springframework.data.domain.Page;
 import com.olamide.smartexpensetracker.dto.ExpenseRequestDto;
 import com.olamide.smartexpensetracker.dto.ExpenseResponseDto;
 import com.olamide.smartexpensetracker.service.ExpenseService;
@@ -7,7 +7,9 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -24,8 +26,29 @@ public class ExpenseController {
     }
 
     @GetMapping
-    public List<ExpenseResponseDto> getAllExpenses() {
-        return expenseService.getAllExpenses();
+    public Page<ExpenseResponseDto> getAllExpenses(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "expenseDate") String sortBy,
+            @RequestParam(defaultValue = "desc") String direction,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) LocalDate startDate,
+            @RequestParam(required = false) LocalDate endDate,
+            @RequestParam(required = false)BigDecimal minAmount,
+            @RequestParam(required = false)BigDecimal maxAmount
+            ) {
+        return expenseService.getAllExpenses(
+                page,
+                size,
+                sortBy,
+                direction,
+                category,
+                startDate,
+                endDate,
+                minAmount,
+                maxAmount
+
+        );
     }
 
     @GetMapping("/{id}")
