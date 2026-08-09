@@ -1,4 +1,6 @@
 package com.olamide.smartexpensetracker.service;
+import com.olamide.smartexpensetracker.dto.ExpenseSummaryDto;
+import com.olamide.smartexpensetracker.dto.CategorySummaryDto;
 
 import com.olamide.smartexpensetracker.dto.ExpenseRequestDto;
 import com.olamide.smartexpensetracker.dto.ExpenseResponseDto;
@@ -28,5 +30,11 @@ public interface ExpenseService {
 
     ExpenseResponseDto updateExpense(Long id, ExpenseRequestDto request);
 
+    ExpenseSummaryDto getExpenseSummary();
+
+    List<CategorySummaryDto> getCategorySummary();
+
     void deleteExpense(Long id);
+
+
 }

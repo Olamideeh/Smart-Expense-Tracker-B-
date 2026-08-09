@@ -3,7 +3,7 @@ package com.olamide.smartexpensetracker.mapper;
 import com.olamide.smartexpensetracker.dto.UserResponseDto;
 import com.olamide.smartexpensetracker.entity.User;
 
-public class UserMapper {
+public interface UserMapper {
 
     public static UserResponseDto toResponse(User user) {
 

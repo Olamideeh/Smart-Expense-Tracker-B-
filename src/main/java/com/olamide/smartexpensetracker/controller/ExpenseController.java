@@ -1,4 +1,6 @@
 package com.olamide.smartexpensetracker.controller;
+import com.olamide.smartexpensetracker.dto.CategorySummaryDto;
+import com.olamide.smartexpensetracker.dto.ExpenseSummaryDto;
 import org.springframework.data.domain.Page;
 import com.olamide.smartexpensetracker.dto.ExpenseRequestDto;
 import com.olamide.smartexpensetracker.dto.ExpenseResponseDto;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/expenses")
@@ -76,5 +79,13 @@ public class ExpenseController {
     @GetMapping("/test")
     public String test() {
         return "JWT Authentication is working!";
+    }
+    @GetMapping("/summary")
+    public ExpenseSummaryDto getExpenseSummary() {
+        return expenseService.getExpenseSummary();
+    }
+    @GetMapping("/summary/category")
+    public List<CategorySummaryDto> getCategorySummary() {
+        return expenseService.getCategorySummary();
     }
 }

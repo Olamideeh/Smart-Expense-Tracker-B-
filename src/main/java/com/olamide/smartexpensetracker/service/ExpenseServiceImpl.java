@@ -22,15 +22,19 @@ import com.olamide.smartexpensetracker.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import com.olamide.smartexpensetracker.dto.ExpenseSummaryDto;
+import com.olamide.smartexpensetracker.dto.CategorySummaryDto;
+import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class ExpenseServiceImpl implements ExpenseService {
 
     private final ExpenseRepository expenseRepository;
     private final UserRepository userRepository;
-    private ExpenseMapper expenseMapper;
+    private final ExpenseMapper expenseMapper  ;
 
-    public ExpenseServiceImpl(ExpenseRepository expenseRepository,UserRepository userRepository) {
+    public ExpenseServiceImpl(ExpenseRepository expenseRepository,UserRepository userRepository,ExpenseMapper expenseMapper) {
         this.expenseRepository = expenseRepository;
         this .userRepository = userRepository;
         this .expenseMapper = expenseMapper;
@@ -161,5 +165,33 @@ public class ExpenseServiceImpl implements ExpenseService {
         String email =authentication.getName();
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    @Override
+    public ExpenseSummaryDto getExpenseSummary() {
+
+        User currentUser = getCurrentUser();
+
+        long totalExpenses =
+                expenseRepository.countExpensesByUser(currentUser);
+
+        BigDecimal totalAmount =
+                expenseRepository.sumAmountByUser(currentUser);
+
+        BigDecimal averageExpense =
+                expenseRepository.averageAmountByUser(currentUser);
+
+        return new ExpenseSummaryDto(
+                totalExpenses,
+                totalAmount,
+                averageExpense
+        );
+    }
+    @Override
+    public List<CategorySummaryDto> getCategorySummary() {
+
+        User currentUser = getCurrentUser();
+
+        return expenseRepository.getCategorySummary(currentUser);
     }
 }
