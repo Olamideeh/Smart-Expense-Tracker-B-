@@ -29,7 +29,7 @@ public class BudgetController {
     public BudgetResponseDto getBudgetById(@PathVariable Long id){
         return budgetService.getBudgetById(id);
     }
-    @GetMapping("/{id}")
+    @PutMapping("/{id}")
     public BudgetResponseDto updateBudget(
             @PathVariable Long id,
             @Valid @RequestBody BudgetRequestDto request
